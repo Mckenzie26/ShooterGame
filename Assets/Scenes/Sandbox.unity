@@ -1686,33 +1686,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7d001cacf887eb14cbf269a09e3ec3ba, type: 3}
---- !u!1 &1998018996 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1421374728955913860, guid: e71b15a093bfbc740bc1f330c1e15f97, type: 3}
-  m_PrefabInstance: {fileID: 2814666704914437787}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &1998019003
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1998018996}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 7e3a375ec22b9dc4d917073cadf07154, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 1
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &2084445384
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2130,10 +2103,6 @@ PrefabInstance:
       propertyPath: target
       value: 
       objectReference: {fileID: 5393215579111688474}
-    - target: {fileID: 6634278520196083782, guid: e71b15a093bfbc740bc1f330c1e15f97, type: 3}
-      propertyPath: chaseRange
-      value: 7.42
-      objectReference: {fileID: 0}
     - target: {fileID: 6797302241903670463, guid: e71b15a093bfbc740bc1f330c1e15f97, type: 3}
       propertyPath: m_LocalPosition.x
       value: 8.31
@@ -2174,17 +2143,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8551983589469277769, guid: e71b15a093bfbc740bc1f330c1e15f97, type: 3}
-      propertyPath: m_StoppingDistance
-      value: 3
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1421374728955913860, guid: e71b15a093bfbc740bc1f330c1e15f97, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1998019003}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e71b15a093bfbc740bc1f330c1e15f97, type: 3}
 --- !u!1001 &5393215579111688471
 PrefabInstance:
