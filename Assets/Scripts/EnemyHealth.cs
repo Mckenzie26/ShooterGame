@@ -7,7 +7,7 @@ public class EnemyHealth : MonoBehaviour
     [SerializeField] float hitPoints = 100f;
 
     // True once the enemy has died. Other scripts check it through IsDead().
-    bool isDead = false;
+    public bool isDead = false;
     // The enemy's collider, which gets turned off when the enemy dies.
     Collider enemyColl;
 
@@ -16,6 +16,8 @@ public class EnemyHealth : MonoBehaviour
     {
         // Grab the collider on this same GameObject.
         enemyColl = GetComponent<Collider>();
+
+        health = GetComponent<EnemyHealth>();
     }
 
     // Lets other scripts ask whether the enemy is dead.
@@ -26,14 +28,29 @@ public class EnemyHealth : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
+        BroadcastMessage("OnDamageTaken");
+
         hitPoints -= damage;
 
         if(hitPoints <= damage)
         {
-            Destroy(gameObject);
+            //Destroy(gameObject);
+            //print("enemy dead");
+            Die();
         }
     }
 
+    private void Die()
+    {
+        if(isDead)
+        {
+            return;
+        }
 
-    // Students add Die() in Week 16.
+        isDead = true;
+
+        enemyColl.enabled = false;
+
+        GetComponent<Animator>().SetTrigger("die");
+    }
 }
