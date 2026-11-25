@@ -8,6 +8,8 @@ public class EnemyHealth : MonoBehaviour
 
     // True once the enemy has died. Other scripts check it through IsDead().
     public bool isDead = false;
+
+    EnemyHealth health;
     // The enemy's collider, which gets turned off when the enemy dies.
     Collider enemyColl;
 
