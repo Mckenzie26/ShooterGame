@@ -2,7 +2,8 @@
 // Rename these to match your own weapons.
 public enum AmmoType
 {
-    Bullets,
+    Bullet,
     Shells,
     Cells
+
 }

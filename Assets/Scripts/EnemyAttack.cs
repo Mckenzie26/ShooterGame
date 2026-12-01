@@ -20,5 +20,7 @@ public class EnemyAttack : MonoBehaviour
 
        // print("owch");
        target.TakeDamage(damage);
+
+       target.GetComponent<DisplayDamage>().ShowDamageImpact();
     }
 }
