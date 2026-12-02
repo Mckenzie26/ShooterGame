@@ -51,6 +51,8 @@ public class EnemyHealth : MonoBehaviour
 
         isDead = true;
 
+        GameManager.Instance.RegisterKill();
+
         enemyColl.enabled = false;
 
         GetComponent<Animator>().SetTrigger("die");
