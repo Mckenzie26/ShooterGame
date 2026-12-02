@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerHealth : MonoBehaviour
 {
@@ -12,6 +13,7 @@ public class PlayerHealth : MonoBehaviour
         if(hitPoints <= damage)
         {
             print("Player died");
+            SceneManager.LoadScene(2);
         }
     }
 
