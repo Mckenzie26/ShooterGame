@@ -1,22 +1,46 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections;
+
+//public class PlayerHealth : MonoBehaviour
+//{
+//    // How much damage the player can take before it dies.
+//    [SerializeField] float hitPoints = 100f;
+
+//    public void TakeDamage(float damage)
+//    {
+//        hitPoints -= damage;
+
+//        if(hitPoints <= damage)
+//        {
+//            print("Player died");
+//            SceneManager.LoadScene(2);
+//        }
+//    }
 
 public class PlayerHealth : MonoBehaviour
 {
-    // How much damage the player can take before it dies.
-    [SerializeField] float hitPoints = 100f;
+    public int health = 3;
+    public int maxHealth = 3;
 
+  
     public void TakeDamage(float damage)
     {
-        hitPoints -= damage;
+        health -= Mathf.CeilToInt(damage);
+        Debug.Log("Current health: " + health);
 
-        if(hitPoints <= damage)
+        if (health <= 0)
         {
             print("Player died");
-            SceneManager.LoadScene(2);
+            StartCoroutine(DeathDelay());
         }
+
     }
+    IEnumerator DeathDelay()
+    {
+        yield return new WaitForSeconds(0.5f);
 
-
-    // Students add Die() in Week 16.
+        SceneManager.LoadScene(2);
+    }
 }
+
