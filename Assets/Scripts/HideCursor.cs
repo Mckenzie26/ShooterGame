@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class LockMouse : MonoBehaviour
+public class HideCursor : MonoBehaviour
 {
     void Start()
     {
