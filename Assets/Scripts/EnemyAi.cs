@@ -7,6 +7,8 @@ public class EnemyAi : MonoBehaviour
     [SerializeField] float chaseRange = 5.0f;
     [SerializeField] float turnSpeed = 5.0f;
 
+    [SerializeField] AudioSource footsteps;
+
     float distanceToTarget = Mathf.Infinity;
 
     private bool isProvoked = false;
@@ -28,6 +30,8 @@ public class EnemyAi : MonoBehaviour
     {
         if(health.isDead)
         {
+            footsteps.Stop();
+
             enabled = false;
 
             nma.enabled = false;
@@ -48,17 +52,39 @@ public class EnemyAi : MonoBehaviour
         }
     }
 
+    //private void EngageTarget()
+    //{
+    //    FaceTarget();
+
+    //    if(distanceToTarget >= nma.stoppingDistance)
+    //    {
+    //        ChaseTarget();
+    //        footsteps.Play();
+    //    }
+
+    //    if(distanceToTarget <= nma.stoppingDistance)
+    //    {
+    //        AttackTarget();
+    //        footsteps.Stop();
+    //    }
+    //}
+
     private void EngageTarget()
     {
         FaceTarget();
-        
-        if(distanceToTarget >= nma.stoppingDistance)
-        {
-            ChaseTarget(); 
-        }
 
-        if(distanceToTarget <= nma.stoppingDistance)
+        if (distanceToTarget >= nma.stoppingDistance)
         {
+            ChaseTarget();
+
+            if (!footsteps.isPlaying)
+            {
+                footsteps.Play();
+            }
+        }
+        else
+        {
+            footsteps.Stop();
             AttackTarget();
         }
     }

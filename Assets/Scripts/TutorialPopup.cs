@@ -16,6 +16,7 @@ public class TutorialSequence : MonoBehaviour
 
     int currentImage = 0;
     bool isFading = false;
+    public bool tutorialActive = true;
 
     void Start()
     {
@@ -98,6 +99,7 @@ public class TutorialSequence : MonoBehaviour
 
         // Resume game
         Time.timeScale = 1f;
+        tutorialActive = false;
 
         // Hide cursor and restore player controls
         if (showCursor != null)

@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
+using Unity.VisualScripting;
 
 // Handles shooting by casting an invisible ray from the camera and checking what it hits.
 public class Weapon : MonoBehaviour
@@ -31,6 +32,10 @@ public class Weapon : MonoBehaviour
     [SerializeField] float hitEffectLifetime = 0.1f;
 
     [SerializeField] TextMeshProUGUI ammoText;
+
+    [SerializeField] AudioSource shoot;
+
+    public TutorialSequence tutorial;
 
     // Runs once when the object loads.
     void Awake()
@@ -73,7 +78,9 @@ public class Weapon : MonoBehaviour
     {
         DisplayAmmo();
 
-        // WasPressedThisFrame() is true only on the frame the button goes down, so holding it won't repeat fire.
+        if (tutorial != null && tutorial.tutorialActive)
+            return;
+
         if (shootAction.WasPressedThisFrame() && Time.time >= nextShotTime)
         {
             nextShotTime = Time.time + shotCooldown;
@@ -89,6 +96,8 @@ public class Weapon : MonoBehaviour
             ProcessRaycast();
 
             PlayMuzzleFlash();
+
+            shoot.Play();
 
             weaponAnimator.SetTrigger("Attack");
 

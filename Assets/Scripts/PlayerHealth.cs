@@ -20,6 +20,7 @@ using System.Collections;
 
 public class PlayerHealth : MonoBehaviour
 {
+    [SerializeField] AudioSource takeDamage;
     public int health = 3;
     public int maxHealth = 3;
 
@@ -28,6 +29,7 @@ public class PlayerHealth : MonoBehaviour
     {
         health -= Mathf.CeilToInt(damage);
         Debug.Log("Current health: " + health);
+        takeDamage.Play();
 
         if (health <= 0)
         {
