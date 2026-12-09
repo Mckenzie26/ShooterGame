@@ -12,6 +12,7 @@ public class Weapon : MonoBehaviour
     // How long the gun must wait between shots (in seconds). It's a fixed setting that you adjust in the Inspector.
     [SerializeField] float shotCooldown = 0.5f;
     // The Input System action that listens for the fire button.
+    [SerializeField] Animator weaponAnimator;
     InputAction shootAction;
     // A timer that adds shotCooldown when it starts.
     float nextShotTime = 0f;
@@ -88,6 +89,8 @@ public class Weapon : MonoBehaviour
             ProcessRaycast();
 
             PlayMuzzleFlash();
+
+            weaponAnimator.SetTrigger("Attack");
 
             // Integrate ammo system
             ammo.ReduceCurrentAmmo(ammoType);
